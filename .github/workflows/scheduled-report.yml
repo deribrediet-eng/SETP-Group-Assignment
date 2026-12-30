@@ -1,0 +1,36 @@
+
+name: Scheduled Project Report
+
+on:
+  schedule:
+    - cron: '0 9 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  generate-report:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Generate project report
+        run: |
+          echo "SETP Group Assignment Report"
+          echo "Repository: ${{ github.repository }}"
+          echo "Date: $(date)"
+          echo "Automation status: Running successfully"
+          echo "Report generated."
+
+      - name: Save report as a file
+        run: |
+          echo "SETP Group Assignment Report" > report.txt
+          echo "Repository: ${{ github.repository }}" >> report.txt
+          echo "Date: $(date)" >> report.txt
+          echo "Automation status: Running successfully" >> report.txt
+
+      - name: Upload report
+        uses: actions/upload-artifact@v4
+        with:
+          name: project-report
+          path: report.txt
